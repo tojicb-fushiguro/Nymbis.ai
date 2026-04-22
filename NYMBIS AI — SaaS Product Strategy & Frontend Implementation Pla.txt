@@ -1,0 +1,1122 @@
+NYMBIS AI — SaaS Product Strategy & Frontend Implementation Plan
+Reverse-engineered from reference analysis of ring-ready.com
+Adapted for: NYMBIS AI — Revolutionizing Home Services with AI
+Target market: Home service contractors in Dallas-Fort Worth / Texas
+Date: April 2026
+
+SECTION 1 — Reference Site Teardown
+1.1 Homepage
+Attribute	Observed
+Page purpose	Convert cold visitors to free trial signups
+User intent	"What is this? Will it work for me? How much?"
+Section order	Hero → Live call transcript demo → 3 feature cards → "Try it now" phone CTA → Differentiators (3 cards) → Pricing preview → FAQ (8 accordion items) → Testimonials (named + avatar) → Competitor comparison table → Final CTA → Footer
+Primary CTA	"Start Free Trial" (repeated 3x)
+Trust elements	"Trusted by 500+ Fast Growing Businesses", named testimonials with titles, live call demo transcript, phone number to try AI live, competitor comparison table
+Conversion role	Top-of-funnel — moves visitors to /signup
+Reusable patterns	Inline call transcript as interactive proof (audio-visual demo of product), "Try it right now" phone number CTA, single-price model shown on homepage, FAQ that handles objections proactively
+Risky similarities to avoid	Do NOT use "Never miss another call" as headline (too close). Do NOT copy the exact call transcript format. Do NOT use "$39/month" pricing structure. Avoid identical FAQ wording.
+Key structural insight: The homepage functions as a mini-funnel — it answers What/How/Why/HowMuch/Proof all on one scroll. The live transcript demo is the strongest conversion element.
+
+1.2 About Page
+Attribute	Observed
+Page purpose	Build trust and founder credibility
+User intent	"Who's behind this? Can I trust them?"
+Section order	Hero headline → Founder bio with personal story → Mission statement → Vision statement → Stats (Unlimited Calls / Availability / Satisfaction Rate) → Timeline (2023→2024→Today) → Core Values (3 cards) → Why Choose Us (4 cards) → Final CTA → Footer
+Primary CTA	"Try AI Receptionist Free for 7 Days"
+Trust elements	Named founder with photo, personal narrative ("I've been in your shoes"), company timeline, core values
+Conversion role	Mid-funnel trust builder
+Reusable patterns	Founder-centric storytelling, company timeline, values grid, stats bar
+Risky similarities to avoid	Do NOT use "I've been in your shoes" language. Do NOT replicate the exact timeline format (2023→2024→Today). Create original founder narrative emphasizing HVAC/plumbing backgrounds and Dallas roots.
+1.3 Industries Overview Page
+Attribute	Observed
+Page purpose	SEO hub + routing visitors to their specific vertical
+User intent	"Do they serve my industry?"
+Section order	Hero with filter label → Industry card grid (26 industries) → Bottom CTA ("Start Free Trial" + "Schedule Demo") → Footer
+Primary CTA	"Learn More" per industry card, "Start Free Trial" at bottom
+Trust elements	Breadth of coverage (26 industries listed signals maturity)
+Conversion role	SEO landing + industry routing
+Reusable patterns	Filterable industry grid, consistent card layout (title + 1-line description + Learn More link), dual CTA at bottom (free trial + demo)
+Risky similarities to avoid	Do NOT replicate the exact 26-industry list. Focus exclusively on home service trades. The non-home-service industries (legal, dental, real estate) are irrelevant to NYMBIS AI.
+1.4 Industry Detail Page Template
+Attribute	Observed
+Page purpose	Industry-specific SEO landing + conversion page
+User intent	"How does this work specifically for my trade?"
+Section order	Breadcrumb → Industry-specific hero (unique headline per trade) → "How It Works" 4-step flow → "Proven Results" stats (4 metric cards with industry-specific numbers) → Pricing block (identical across industries) → FAQ (identical across industries) → Testimonials section → Related blog articles (3 cards) → "Explore More Industries" (2-3 related) → Final CTA → Footer
+Primary CTA	"Create My AI Receptionist" (hero), "Start Free 7-Day Trial" (pricing)
+Trust elements	Industry-specific stats (e.g., "45% More Leads" for roofing, "40% More Leads" for real estate), industry-targeted testimonials section, related blog content
+Conversion role	High-intent landing page — SEO captures "AI receptionist for [trade]"
+Reusable patterns	Template structure is the strongest pattern: breadcrumb + hero-with-trade-name + how-it-works + stats + pricing + FAQ + testimonials + blog + related-industries. Highly replicable for NYMBIS AI's trades.
+Risky similarities to avoid	Do NOT use "Create My AI Receptionist" CTA. Do NOT copy the exact stat percentages. The FAQ section is identical across all industry pages — NYMBIS should customize FAQs per trade. The pricing block is also identical — consider whether industry pages should show pricing or drive to /pricing.
+Template variables observed (changes per industry):
+
+Hero headline (trade name swapped)
+Hero subheadline (trade-specific pain point)
+"How It Works" step descriptions (light customization)
+Stats numbers (different percentages per trade)
+Blog article links (industry-relevant)
+Related industries section (contextual neighbors)
+Everything else is shared: pricing block, FAQ content, feature list, footer.
+
+1.5 Pricing Page
+Attribute	Observed
+Page purpose	Remove price objection, convert to trial
+User intent	"How much does this cost? Is it worth it?"
+Section order	Hero with trust badges (7-Day Free Trial / No Setup Fees / Cancel Anytime) → Single plan card with feature checklist → ROI Calculator (interactive: input business metrics, see savings) → Testimonials (3 quotes) → FAQ → Final CTA → Footer
+Primary CTA	"Start Free 7-Day Trial"
+Trust elements	"7-Day Free Trial", "No Setup Fees", "Cancel Anytime" badges, ROI Calculator, testimonials
+Conversion role	Bottom-of-funnel — last stop before signup
+Reusable patterns	ROI calculator is a strong conversion tool (interactive, personalized). Single-plan simplicity reduces decision fatigue. Trust badges above pricing card.
+Risky similarities to avoid	Do NOT use a single $39/month plan. NYMBIS should have tiered pricing. Do NOT copy the ROI calculator inputs exactly. The "Everything included" checklist format is generic enough to use but should have different features listed.
+1.6 Login Page
+Attribute	Observed
+Page purpose	Auth gateway
+User intent	"I need to access my account"
+Section order	Minimal: Email/Password form → "Continue with Google" → "Forgot Password?" → "Create Account" → "Back to Home"
+Primary CTA	Login button
+Trust elements	Google OAuth (trust by proxy)
+Conversion role	Retention/return usage
+Reusable patterns	Minimal distraction, Google SSO, clear secondary links. Standard and effective.
+Risky similarities to avoid	Login pages are inherently similar across SaaS — no duplication risk.
+1.7 Dashboard (Authenticated)
+Attribute	Observed
+Page purpose	Call monitoring and lead tracking hub
+User intent	"What happened while I was working?"
+Layout	Top nav (mobile-first hamburger menu) → 4 stat cards (Total Calls Today / Calls This Week / Unique Callers / Avg. Call Duration) → Call log table with filters (Active / Archived / All) + search → Welcome banner with "Create First Agent" for new users
+Primary CTA	"Create First Agent" (empty state)
+Trust elements	Real-time data display
+Conversion role	Value delivery / retention
+Reusable patterns	Stat cards at top of dashboard, filterable call log table, empty state with onboarding CTA, search across call data
+Risky similarities to avoid	The 4-stat-card layout is generic enough. Avoid identical stat labels. NYMBIS should add revenue-impact metrics ("Estimated Revenue Captured") which Ring Ready lacks.
+App shell structure observed:
+
+Top navbar with logo + hamburger menu
+No persistent sidebar (mobile-first approach)
+Hamburger reveals: Dashboard, My Receptionists, Profile (user name), Logout
+Light blue/purple gradient backgrounds
+White content cards with subtle borders
+Intercom-style chat widget (bottom right)
+1.8 Agent Setup / My Agents Page (Authenticated)
+Attribute	Observed
+Page purpose	Create and manage AI agents
+User intent	"Set up my AI assistant" / "Manage my agents"
+Layout	4-step wizard: (1) Personality — voice selection carousel with preview audio (Ethan/Emma/Jake, 6 total) → (2) Business Info — website analyzer or Google Business Profile import + manual fields → (3) Receptionist Goal — task configuration → (4) Get Number — phone number provisioning
+Primary CTA	"Next" step progression, "Create" final
+Trust elements	"HD Voice" badges, audio preview capability, "7-day free trial available" banner at top of wizard
+Conversion role	Activation — the critical path from signup to value
+Reusable patterns	Multi-step wizard with progress indicator, voice personality cards with preview, "Analyze Website" auto-configuration, step-by-step progressive disclosure
+Risky similarities to avoid	Do NOT copy voice personality names. Do NOT use "Analyze Website" as the exact CTA. The wizard step names should differ. NYMBIS should have trade-specific templates at step 1 (e.g., "HVAC Setup", "Plumbing Setup") which Ring Ready doesn't offer.
+My Agents list: Empty state with "Create Your First Agent" CTA. When populated, shows agent cards with status and management actions.
+
+1.9 Profile / Settings Page (Authenticated)
+Attribute	Observed
+Page purpose	Account management and billing
+User intent	"Update my info / check my subscription"
+Layout	Page header ("Profile" + "Manage your account and view subscription history") → User info card (avatar + name + email) → Detail cards (Account Created / First Name / Email Address / Active Receptionists / Timezone Preference) → Active Subscriptions section
+Primary CTA	Timezone dropdown, subscription management
+Trust elements	Clear subscription status display
+Conversion role	Retention / account hygiene
+Reusable patterns	Card-based info display, timezone selector, subscription status card, clean read-only fields with edit capability
+Risky similarities to avoid	Profile pages are generic — minimal duplication risk.
+SECTION 2 — Reference Architecture Summary
+2.1 Overall Sitemap (Observed)
+ring-ready.com/
+├── / (Homepage)
+├── /about-us
+├── /industries (Overview hub)
+│   ├── /industries/real-estate
+│   ├── /industries/legal-services
+│   ├── /industries/roofing
+│   ├── /industries/pest-control
+│   ├── /industries/dental
+│   ├── /industries/locksmith
+│   ├── /industries/property-management
+│   ├── /industries/hvac
+│   ├── /industries/plumbing
+│   ├── /industries/electrical
+│   ├── /industries/landscaping
+│   └── ... (26 total)
+├── /pricing
+├── /login
+├── /signup
+├── /forgot-password
+├── /blog
+├── /blog/[slug]
+├── /contact-us
+├── /help-center
+├── /locations
+├── /resellers
+├── /webhooks
+├── /privacy-policy
+├── /terms-of-service
+├── /cookie-policy
+│
+├── /dashboard (auth)
+├── /my-agents (auth)
+├── /agent-setup (auth, wizard)
+└── /profile (auth)
+2.2 Public vs Authenticated Architecture
+Layer	Routes	Navigation	Layout
+Public (Marketing)	/, /about-us, /industries/, /pricing, /blog/	Top navbar: Logo · About Us · Industries (dropdown) · Pricing · Sign In · "Start here" CTA	Full-width pages with shared header, hero patterns, and 4-column footer
+Authenticated (App)	/dashboard, /my-agents, /agent-setup, /profile	Hamburger menu: Dashboard · My Receptionists · Profile · Logout	Simplified top bar, no footer, white+gradient cards, mobile-first layout
+2.3 Funnel: First Visit → Logged-In Use
+Ad/SEO → Homepage or Industry Page
+  ↓
+Hero CTA ("Start Free Trial") or "Try it now" phone demo
+  ↓
+/signup (Google OAuth or email)
+  ↓
+/agent-setup (4-step wizard: Voice → Business Info → Goal → Number)
+  ↓
+/dashboard (empty state → "Create First Agent" if skipped setup)
+  ↓
+Active use: call logs, agent management
+Key observation: The funnel is self-serve. No sales call required. The "Schedule Demo" CTA exists on the industries page but is secondary. Free trial is the primary path.
+
+2.4 Navigation Model
+Public nav: Horizontal top bar, sticky. Logo left, links center, Sign In + "Start here" right. Industries has a hover dropdown with 7 featured industries + "View All Industries" link.
+Mobile public nav: Hamburger with full nav expansion.
+App nav: Top bar only (logo + hamburger). No sidebar. Hamburger reveals 4 items: Dashboard, My Receptionists, Profile, Logout.
+Phone number: Visible in header of public site as a trust signal / demo CTA.
+2.5 Design System Logic (Inferred)
+Primary color: Purple/violet (#6C5CE7 range) — used in gradients, CTAs, accents
+Secondary: Green (#00B894 range) — used for success states, trial badges
+Background: Light blue-gray (#F8F9FE range) with subtle gradient overlays
+Cards: White with subtle border/shadow, rounded corners (~12px)
+Typography: Sans-serif (likely Inter or similar), clean hierarchy
+CTA buttons: Filled purple primary, outlined secondary
+Icons: Lucide/Heroicons style (simple line icons with checkmarks)
+Spacing: Generous whitespace, section padding ~80-120px vertical
+Trust badges: Pill-shaped with icon + text
+2.6 Marketing-to-Product Handoff
+Marketing site has "Sign In" (top right) → /login → auth → /dashboard
+Marketing site has "Start here" (top right CTA) → /signup → /agent-setup wizard → /dashboard
+Industry pages link to /signup with CTA "Create My AI Receptionist"
+After auth, the marketing nav is replaced entirely with the app nav (no marketing links visible in app)
+The app is a separate layout — no shared chrome with the marketing site except the logo
+SECTION 3 — NYMBIS AI Adapted Sitemap
+3.1 Public Site Routes
+Route	Page	Purpose
+/	Home	Top-of-funnel conversion
+/features	Features	Deep-dive into capabilities
+/industries	Industries Hub	SEO + routing to trade pages
+/industries/hvac	HVAC Detail	Trade-specific landing
+/industries/plumbing	Plumbing Detail	Trade-specific landing
+/industries/roofing	Roofing Detail	Trade-specific landing
+/industries/electrical	Electrical Detail	Trade-specific landing
+/industries/pest-control	Pest Control Detail	Trade-specific landing
+/industries/locksmith	Locksmith Detail	Trade-specific landing
+/industries/garage-door	Garage Door Detail	Trade-specific landing
+/industries/landscaping	Landscaping Detail	Trade-specific landing
+/pricing	Pricing	Tiered pricing + ROI calculator
+/about	About	Founder story + team + DFW roots
+/areas-served	Areas Served	Dallas/DFW/Texas geo pages
+/areas-served/dallas	Dallas	City-specific SEO landing
+/areas-served/fort-worth	Fort Worth	City-specific SEO landing
+/areas-served/plano	Plano	City-specific SEO landing
+/contact	Contact	Form + phone + location
+/login	Login	Auth gateway
+/signup	Sign Up	Registration
+/book-demo	Book a Demo	Calendly/Cal.com embed
+/blog	Blog	Content marketing hub
+/blog/[slug]	Blog Post	SEO content
+/privacy	Privacy Policy	Legal
+/terms	Terms of Service	Legal
+3.2 Authenticated App Routes
+Route	Page	Purpose
+/app/dashboard	Dashboard	Call monitoring, stats, revenue tracker
+/app/agents	AI Agents	Agent list + management
+/app/agents/new	New Agent Wizard	Trade-specific agent setup
+/app/agents/[id]	Agent Detail	Single agent config/edit
+/app/conversations	Conversations	Call transcripts + recordings
+/app/conversations/[id]	Conversation Detail	Single call detail view
+/app/billing	Billing	Plan, invoices, payment method
+/app/integrations	Integrations	ServiceTitan, Jobber, Zapier, etc.
+/app/settings	Settings	Profile, team, notifications, timezone
+3.3 Strategic Recommendations
+Add "Book a Demo"?
+
+Yes — as secondary CTA. The primary path should be self-serve signup (free trial). But home service contractors often want to talk to a person before committing. "Book a Demo" should appear as the secondary CTA on the homepage, industries pages, and pricing page. Use Calendly or Cal.com embed at /book-demo.
+
+Add "Get Started"?
+
+Yes — as the primary CTA everywhere. Use "Get Started Free" or "Start Your Free Trial" as the primary action. It should link to /signup.
+
+Gate signup or sales-led onboarding?
+
+Hybrid approach. Self-serve signup with free trial for SMBs. But add a "Talk to Our Team" path for contractors who want a walkthrough. The agent setup wizard should include trade-specific templates so self-serve users can get to value in under 5 minutes. For larger operations (multi-truck fleets), offer a sales-assisted path via /book-demo.
+
+SECTION 4 — Page-by-Page Wireframe Specs
+4.1 Homepage (/)
+Page goal: Convert first-time visitors to free trial signup or demo booking within one scroll session.
+
+Hero Section
+Layout: Full-width, dark gradient background (deep navy → midnight blue)
+Content:
+Eyebrow badge: "Built for Home Service Contractors in Texas"
+H1: "Stop Losing Jobs to Missed Calls"
+Subheadline: "NYMBIS AI answers your phones 24/7, books appointments, and captures every lead — so you can stay on the job site."
+Primary CTA: "Start Your Free Trial" (large, filled button)
+Secondary CTA: "Book a Demo" (outlined button)
+Proof line: "500+ Jobs Booked Daily · 100% Response Rate"
+Right side / below: Animated mockup of AI handling a call (phone UI visualization or waveform animation — NOT a static screenshot)
+Mobile: Stack vertically, CTAs full-width
+Section 2: Live Demo
+Heading: "Hear NYMBIS AI in Action"
+Content: Interactive audio player or embedded call recording with transcript sidebar
+Scenario: HVAC emergency call — customer's AC is out, AI captures details, sends scheduling link
+CTA: "Try It Yourself — Call (214) XXX-XXXX" (DFW area code for local credibility)
+Section 3: How It Works
+3-step horizontal flow (numbered circles with connecting line):
+"Connect Your Number" — Keep your existing number, takes 60 seconds
+"AI Handles Your Calls" — Answers, qualifies, books appointments 24/7
+"You Get the Leads" — Instant SMS/email with caller details and urgency
+Below: "Set up in under 5 minutes. No tech skills needed."
+Section 4: Key Features (3-column card grid)
+"Never Miss a Job" — 24/7 answering, even during storm season surges
+"Sound Like Your Best Employee" — AI trained on your business, speaks English and Spanish
+"Auto-Book Appointments" — Sends scheduling links via SMS in real time
+Section 5: Industries We Serve
+Grid of 6-8 trade cards with icons: HVAC, Plumbing, Roofing, Electrical, Pest Control, Locksmith, Landscaping, Garage Door
+Each card links to /industries/[trade]
+CTA: "See All Industries"
+Section 6: Social Proof
+Stats bar: "500+ Jobs Booked Daily" · "100% Response Rate" · "5-Minute Setup"
+Testimonial carousel: 3 named testimonials from DFW contractors with trade labels (e.g., "Mike R., HVAC Owner, Plano TX")
+Trust badges: "Dallas-Based Team" · "Enterprise-Grade Security" · "Used by 200+ Texas Contractors"
+Section 7: Why NYMBIS AI
+Comparison table: NYMBIS AI vs. Missed Calls vs. Answering Service vs. Hiring a Receptionist
+Columns: Cost, Availability, Speed, Lead Capture, Appointment Booking
+NYMBIS wins every column
+Section 8: Pricing Preview
+Show 2-3 plan cards (Starter / Pro / Growth) with key differentiators
+CTA: "See Full Pricing" → /pricing
+Trust line: "No contracts. Cancel anytime. 7-day free trial."
+Section 9: FAQ (6 items)
+Focused on contractor-specific objections:
+"Will this work if I'm on a job site?"
+"Do I need to change my phone number?"
+"Does the AI speak Spanish?"
+"How fast does it take to set up?"
+"What if I have multiple trucks/technicians?"
+"Is my customer data secure?"
+Section 10: Final CTA
+Full-width dark section
+"Ready to Never Miss Another Job?"
+Dual buttons: "Start Free Trial" + "Book a Demo"
+Footer (Global)
+4 columns:
+NYMBIS AI: Logo + tagline + "Dallas, Texas"
+Product: Features, Industries, Pricing, Integrations
+Company: About, Contact, Blog, Areas Served
+Legal: Privacy, Terms, Cookie Policy
+Bottom bar: © 2026 NYMBIS AI. All rights reserved. | Social links
+Mobile Behavior
+Hero stacks vertically, CTAs go full-width
+Feature cards stack to single column
+Industries grid becomes horizontal scroll
+Testimonial becomes swipe carousel
+Comparison table scrolls horizontally
+Sticky mobile CTA bar at bottom of viewport
+4.2 Features Page (/features)
+Page goal: Deep-dive for prospects who need more detail than the homepage provides.
+
+Sections
+Hero: "Everything Your Front Office Needs, Powered by AI" + subline about replacing voicemail, missed calls, and receptionist costs
+Feature blocks (alternating left-right layout, 6-8 features):
+24/7 Call Answering
+Lead Qualification & Capture
+Appointment Auto-Booking (SMS link)
+Call Summarization & Transcription
+Spam Call Filtering
+Multi-Language Support (English + Spanish + 30+)
+Instant SMS/Email Notifications
+Webhook Integrations (Zapier, ServiceTitan, Jobber)
+Integration showcase: Logo grid of supported platforms
+"See It In Action": Embedded demo call audio
+CTA: "Start Your Free Trial"
+4.3 Industries Overview (/industries)
+Page goal: Route visitors to their trade-specific page; SEO hub.
+
+Sections
+Hero: "AI Phone Answering Built for Your Trade"
+Industry card grid (8 cards, 2x4 on desktop, 1-col on mobile):
+Each card: Trade icon + "AI for [Trade]" + 1-line benefit + "Learn More →"
+Bottom CTA: "Don't see your trade? Contact us." + "Start Free Trial"
+4.4 Industry Detail Template (/industries/[trade])
+Page goal: SEO landing page that converts trade-specific search traffic.
+
+Template Sections (variables noted with {}):
+Breadcrumb: Home > Industries > {Trade Name}
+Hero:
+Eyebrow: "AI for {Trade Name} Contractors"
+H1: "{Trade-specific headline}" (e.g., "Your Best Technician Is on a Roof. Who's Answering the Phone?")
+Subheadline: "{Trade-specific pain point and solution}"
+CTA: "Get Started Free" + "See How It Works"
+How It Works (3-4 steps, customized per trade)
+Results Stats (4 metric cards with {trade-specific numbers})
+Trade-Specific Use Cases (3 cards, e.g., for HVAC: "Emergency AC calls at 2 AM", "Seasonal maintenance reminders", "Multi-technician dispatching")
+Pricing preview (or "See Pricing" link)
+Trade-specific FAQ (4-6 items — NOT identical across trades)
+Testimonial from a contractor in that trade
+Related blog articles (3 cards)
+Related industries (3 cards)
+Final CTA: "Stop Losing {Trade} Jobs Today"
+4.5 Pricing Page (/pricing)
+Page goal: Remove price objection, drive trial signup.
+
+Sections
+Hero: "Simple Pricing. Serious Results." + trust badges (Free Trial / No Contracts / Cancel Anytime)
+Toggle: Monthly / Annual (with savings badge)
+Plan cards (3 tiers):
+Plan	Target	Key Features
+Starter ($49/mo)	Solo operators	1 AI agent, 24/7 answering, call summaries, SMS notifications
+Pro ($99/mo)	Growing teams	3 AI agents, appointment booking, CRM webhooks, priority support
+Growth ($199/mo)	Multi-truck ops	Unlimited agents, ServiceTitan integration, custom workflows, dedicated support
+Feature comparison table (detailed matrix across tiers)
+ROI Calculator: "How much is NYMBIS AI worth to your business?"
+Inputs: Avg calls/day, Avg job value, % calls missed currently
+Output: Monthly revenue recovered, annual savings vs. receptionist
+Testimonials (3)
+FAQ (pricing-specific: trial details, billing, upgrades, cancellation)
+Final CTA: "Start Your Free Trial"
+4.6 About Page (/about)
+Page goal: Build credibility and local trust.
+
+Sections
+Hero: "Built by Contractors, for Contractors" + "Dallas, Texas"
+Founder/Team section:
+Photo + bio of founders
+Emphasize: "Our team includes former HVAC techs and plumbing professionals who know what it's like to miss calls while on a job"
+Mission: "To give every home service business in Texas the tools that only big companies can afford"
+Stats bar: 500+ Jobs Booked Daily · 100% Response Rate · Based in Dallas, TX
+Timeline: Founding → First customers → Growth milestones
+Values (3 cards): Reliability, Security, Contractor-First
+Local section: "Proudly Serving DFW and Texas" — map or locations list
+CTA: "Join the Contractors Who Trust NYMBIS AI"
+4.7 Areas Served (/areas-served)
+Page goal: Local SEO + geographic credibility.
+
+Sections
+Hero: "Serving Home Service Contractors Across DFW and Texas"
+Map: Interactive or static map of DFW with coverage pins
+City grid: Dallas, Fort Worth, Plano, Arlington, Frisco, McKinney, Irving, Garland, etc.
+Each links to /areas-served/[city] (for SEO)
+Expansion note: "Growing across Texas. Coming to Houston, San Antonio, and Austin soon."
+CTA: "Get Started in Your Area"
+4.8 Contact Page (/contact)
+Page goal: Capture inbound inquiries from contractors who prefer human contact.
+
+Sections
+Hero: "Let's Talk"
+Split layout:
+Left: Contact form (Name, Business, Email, Phone, Trade dropdown, Message)
+Right: Direct info (Phone, Email, Dallas office address, business hours)
+Map embed: Google Maps showing Dallas location
+Below form: "Prefer to see it in action? Book a Demo."
+4.9 Login Page (/login)
+Page goal: Frictionless auth.
+
+Layout
+Split screen: Left = brand panel (NYMBIS AI logo + tagline + subtle gradient background), Right = auth form
+Form: Email + Password + "Sign In" button
+Social: "Continue with Google"
+Links: "Forgot Password?" · "Create Account" · "Back to Home"
+Mobile: Full-width form, brand panel becomes top header
+4.10 Book a Demo Page (/book-demo)
+Page goal: Schedule a live demo with the NYMBIS team.
+
+Layout
+Split screen: Left = value props (3 bullet points about what the demo covers), Right = Calendly/Cal.com embed
+Below: "Not ready for a demo? Start your free trial instead."
+4.11 Dashboard (/app/dashboard)
+Page goal: Show the contractor what NYMBIS AI did for them today.
+
+App Shell
+Desktop: Collapsible sidebar (240px) + top header bar + main content area
+Sidebar nav: Dashboard · AI Agents · Conversations · Billing · Integrations · Settings
+Top header: NYMBIS AI logo + search bar + notification bell + user avatar dropdown
+Mobile: Bottom tab bar (Dashboard · Agents · Conversations · More)
+Dashboard Content
+Welcome bar: "Good morning, {name}. Here's how NYMBIS AI worked for you today."
+Stats row (4 cards):
+Calls Handled Today
+Jobs Booked This Week
+Estimated Revenue Captured (key differentiator — shows dollar value)
+Average Response Time
+Call Activity Chart: Line or bar chart showing calls over last 7/30 days
+Recent Calls table:
+Columns: Time, Caller, Phone, Trade/Service Needed, Urgency, Status (Booked/Pending/Missed)
+Filters: Today / This Week / All · Active / Archived
+Search: Name, phone, keyword
+Row click → conversation detail
+Quick Actions: "Create New Agent" · "View All Conversations" · "Manage Integrations"
+Empty State (New User)
+Hero illustration + "Welcome to NYMBIS AI!"
+"Set up your first AI agent in under 5 minutes"
+CTA: "Create Your First Agent" → /app/agents/new
+4.12 AI Agents Page (/app/agents)
+Page goal: Manage AI agent configurations.
+
+Content
+Header: "Your AI Agents" + "Create New Agent" button
+Agent cards (grid or list):
+Agent name + voice personality
+Status (Active / Paused / Setup Incomplete)
+Phone number assigned
+Calls handled today
+Quick actions: Edit · Pause · Delete
+Empty state: "You don't have any agents yet" + "Create Your First Agent"
+4.13 New Agent Wizard (/app/agents/new)
+Page goal: Guided agent setup — trade-specific.
+
+Wizard Steps
+Choose Your Trade: Card selection (HVAC, Plumbing, Roofing, Electrical, etc.) — auto-configures defaults
+Voice & Personality: Voice carousel with audio preview + agent name
+Business Info: Website analyzer OR manual entry (business name, services, service area, hours, pricing notes)
+Call Handling: What should the AI do? (Book appointments, take messages, qualify leads, emergency triage)
+Connect Number: Assign phone number or set up forwarding from existing number
+Review & Activate: Summary of all settings + "Activate Agent" CTA
+Differentiator from Ring Ready: Step 1 (trade selection) doesn't exist in Ring Ready. This pre-configures the AI with industry knowledge, common scenarios, and terminology specific to each trade.
+
+4.14 Conversations Page (/app/conversations)
+Page goal: Full call history with transcripts and recordings.
+
+Content
+Filters: Date range, trade type, urgency level, status
+Conversation list (table or card list):
+Caller name + phone
+Date/time
+Duration
+Summary (1-line AI-generated)
+Urgency tag (Low / Medium / High / Emergency)
+Status (Booked / Pending / Archived)
+Click-through: Full transcript + audio player + caller details + actions taken by AI
+4.15 Billing Page (/app/billing)
+Page goal: Subscription management.
+
+Content
+Current plan card with status
+Usage stats: Agents active, calls this billing period
+Invoice history table
+Payment method management
+Upgrade/downgrade plan buttons
+4.16 Integrations Page (/app/integrations)
+Page goal: Connect NYMBIS to existing contractor tools.
+
+Content
+Connected integrations list with status
+Available integrations grid:
+ServiceTitan, Jobber, Housecall Pro (field service tools)
+Google Calendar, Calendly, Cal.com (scheduling)
+Zapier, Make.com (automation)
+QuickBooks (accounting)
+Each card: Logo + name + description + "Connect" / "Connected" button
+4.17 Settings Page (/app/settings)
+Page goal: Account configuration.
+
+Content
+Profile: Name, email, phone, company name
+Business details: Trade, service area, team size
+Notifications: SMS on/off, Email on/off, urgency thresholds
+Timezone: Dropdown selector
+Security: Password change, 2FA toggle
+Danger zone: Delete account
+SECTION 5 — Messaging and Conversion Strategy
+5.1 Messaging Hierarchy
+Level	Message
+Primary Value Prop	"Stop losing jobs to missed calls. NYMBIS AI answers 24/7 so you don't have to."
+Secondary Support	"Built by former contractors who know what it's like to miss a call while on a ladder."
+Proof Point 1	"500+ jobs booked daily through NYMBIS AI"
+Proof Point 2	"100% response rate — every call answered, every time"
+Trust Statement	"Dallas-based team. Enterprise-grade security. Built specifically for Texas contractors."
+Local DFW Position	"Proudly based in Dallas, TX. Our team knows the DFW market because we've worked in it."
+Industry Position	"The only AI phone system built exclusively for home service trades — HVAC, plumbing, roofing, and more."
+5.2 CTA Strategy by Page Type
+Page	Primary CTA	Secondary CTA
+Homepage	"Start Your Free Trial"	"Book a Demo"
+Features	"Get Started Free"	"See Pricing"
+Industry Detail	"Get Started Free"	"Book a Demo"
+Pricing	"Start Free Trial"	"Talk to Sales"
+About	"Join NYMBIS AI"	"Contact Us"
+Areas Served	"Get Started in [City]"	-
+Contact	Submit form	"Start Free Trial"
+Dashboard (empty)	"Create Your First Agent"	-
+5.3 Tone
+Use: Direct, practical, confident. Speak like a trusted colleague, not a salesperson. Use contractions. Use "you" heavily. Reference real job-site situations. Use trade-specific language (e.g., "while you're on the roof", "between service calls", "during storm season").
+Avoid: Corporate jargon, "revolutionize" (despite the tagline — it's fine for branding but not body copy), "cutting-edge", "leverage", "synergy". Do NOT oversell. Do NOT use generic stock photo language. Do NOT be cute or clever at the expense of clarity.
+5.4 Objections the Website Must Answer Early
+Objection	Where to Address	How
+"Will this replace me?"	Homepage hero area	"You stay in control. NYMBIS handles calls only when you can't."
+"My customers will hate talking to a robot"	Homepage demo section	Let them hear it. Audio demo with realistic conversation.
+"I'm not tech-savvy"	How It Works section	"Set up in 5 minutes. No app to download. No tech skills needed."
+"Is it too expensive?"	Pricing page + homepage	Show ROI: "One captured lead pays for a year of NYMBIS."
+"Will it work with my phone?"	FAQ	"Works with every carrier — Verizon, AT&T, T-Mobile, VoIP."
+"Is my data safe?"	Trust section + footer	"Enterprise-grade encryption. SOC 2 compliant. Your data never sold."
+"Does it speak Spanish?"	Features	"English, Spanish, and 30+ languages — auto-detected."
+"What about multiple technicians?"	FAQ + pricing	"Our Growth plan supports unlimited agents for multi-truck operations."
+5.5 Messaging to Avoid
+Do NOT use "Never miss another call" (too close to Ring Ready's headline)
+Do NOT use "AI Receptionist" as primary terminology (use "AI Agent" or "AI Front Office" to differentiate)
+Do NOT use "Ring" in any branding context
+Do NOT position as a generic "AI phone answering service" — always anchor to home service trades
+Do NOT use "small business" without specificity — say "contractors", "home service businesses", "trade businesses"
+SECTION 6 — Design System and Component Inventory
+6.1 Typography
+Element	Spec
+Font family	Inter for body/UI, Plus Jakarta Sans or DM Sans for headings — both from Google Fonts
+H1	48px / 56px line-height / 700 weight (desktop), 32px (mobile)
+H2	36px / 44px line-height / 700 weight (desktop), 28px (mobile)
+H3	24px / 32px line-height / 600 weight
+H4	20px / 28px line-height / 600 weight
+Body	16px / 24px line-height / 400 weight
+Small	14px / 20px line-height / 400 weight
+Caption	12px / 16px line-height / 500 weight (uppercase for labels)
+6.2 Color Direction
+Token	Value	Usage
+Primary	hsl(220, 80%, 45%) — Deep Blue	CTA buttons, links, active states
+Primary Light	hsl(220, 80%, 95%)	Hover backgrounds, badges
+Accent	hsl(160, 70%, 45%) — Teal/Green	Success states, proof points, checkmarks
+Warning	hsl(35, 90%, 55%) — Amber	Urgency tags, alerts
+Danger	hsl(0, 75%, 55%) — Red	Error states, emergency tags
+Background	hsl(220, 20%, 98%) — Cool off-white	Page background
+Surface	hsl(0, 0%, 100%) — White	Cards, panels
+Border	hsl(220, 15%, 90%)	Card borders, dividers
+Text Primary	hsl(220, 25%, 15%) — Near-black	Headlines, body
+Text Secondary	hsl(220, 15%, 50%)	Subheadings, descriptions
+Text Muted	hsl(220, 10%, 65%)	Captions, labels
+Why deep blue, not purple: Ring Ready uses purple/violet heavily. NYMBIS should use a deep professional blue to differentiate visually while still feeling modern. Teal accent conveys trust and growth.
+
+6.3 Spacing / Layout Rhythm
+Base unit: 4px
+Section padding: 80px vertical (desktop), 48px (mobile)
+Card padding: 24px
+Gap between cards: 24px (desktop), 16px (mobile)
+Max content width: 1280px
+Grid: 12-column, 24px gutter
+6.4 Icon / Style Direction
+Icon library: Lucide Icons (MIT licensed, works with shadcn/ui)
+Icon style: Outlined, 24px default, 1.5px stroke
+Trade icons: Custom or from Lucide subset (wrench, flame, droplets, zap, bug, key, etc.)
+Illustration style: Minimal line illustrations with accent color fills — avoid stock photos of "smiling contractors"
+6.5 Imagery Direction
+Hero images: Abstract UI mockups or animated waveforms (not stock photos)
+About page: Real team photos (authentic, not stock)
+Industry pages: Trade-specific icons or illustrations (NOT stock photos of roofers/plumbers)
+Dashboard: Actual product screenshots (or realistic mockups)
+Avoid: Generic stock photos of people in hard hats pointing at things
+6.6 Component Inventory
+Cards
+Card Type	Usage	Spec
+Feature card	Homepage, features page	Icon + title + description. White bg, subtle shadow, 12px radius
+Industry card	Industries hub	Icon + trade name + 1-line description + "Learn More →" link
+Stat card	Dashboard, about, industry	Large number + label + optional trend arrow
+Testimonial card	Homepage, pricing, industry	Quote + name + title + trade + location
+Pricing card	Pricing page	Plan name + price + feature list + CTA. "Pro" card has highlighted border
+Agent card	App: agents list	Agent name + voice + status badge + phone + stats + actions
+Call card	App: conversations	Caller info + time + duration + summary + urgency tag
+Integration card	App: integrations	Logo + name + description + connect/connected toggle
+Buttons
+Variant	Spec
+Primary	Filled, primary blue, white text, rounded-lg, 48px height
+Secondary	Outlined, primary blue border, blue text, rounded-lg
+Ghost	No bg, primary blue text, subtle hover bg
+Destructive	Filled, danger red, white text
+Sizes	sm (36px), md (44px), lg (52px)
+Navigation
+Component	Spec
+Public navbar	Sticky, white bg, blur-backdrop, logo left, links center, CTA right. Transparent on hero, white on scroll
+Public mobile nav	Sheet/drawer from right, full-height, logo + links + CTA
+App sidebar	240px collapsed-to-64px, dark bg, icon+label nav items, user avatar at bottom
+App mobile nav	Bottom tab bar, 5 items max, active indicator
+Footer	4-column grid, dark bg (navy), light text, "Dallas, Texas" prominently placed
+Proof / Trust Blocks
+Component	Spec
+Stats bar	Full-width, 3-4 stat items in a row, large numbers with labels
+Testimonial carousel	Cards with quote + avatar + name + trade. Auto-play or swipe
+Trust badges	Pill-shaped: icon + text (e.g., "🔒 Enterprise Security", "📍 Dallas-Based")
+Comparison table	Sticky first column, checkmark/X icons, highlighted NYMBIS column
+Logo bar	"Integrates with" + row of partner logos (ServiceTitan, Jobber, etc.)
+Forms
+Component	Spec
+Input	44px height, rounded-md, border, focus ring primary
+Select	Same as input, with chevron
+Textarea	Expandable, same border style
+Label	14px, medium weight, above input
+Error	Red text below input, red border
+Form layout	Single column, 16px gap between fields
+Dashboard Shell
+Component	Spec
+Shell layout	Sidebar (desktop) + Top header + Main content area
+Sidebar	Collapsible, 240px → 64px, sections: Main, Management, Account
+Top header	Logo (when sidebar collapsed) + breadcrumb + search + notifications + avatar
+Main content	Max-width 1200px, 32px padding
+Page header	Title + description + optional action button (right-aligned)
+Data Display
+Component	Spec
+Data table	Sticky header, sortable columns, row hover, pagination
+Stat card	Large number, label, optional trend indicator (+/- with color), optional sparkline
+Tag/Badge	Rounded-full, sm text, colored bg: green (booked), yellow (pending), red (emergency), gray (archived)
+Empty state	Centered illustration + heading + description + CTA button
+Loading state	Skeleton shimmer matching card/table shapes
+Error state	Alert banner with retry button
+Responsive Behavior
+Breakpoint	Layout
+Mobile (<640px)	Single column, bottom tab nav (app), hamburger (public), full-width CTAs
+Tablet (640-1024px)	2-column grids, sidebar overlay (app)
+Desktop (>1024px)	Full layouts, persistent sidebar (app), 3-4 column grids
+SECTION 7 — Frontend Architecture Plan
+7.1 Stack
+Framework: Next.js 15 (App Router)
+Language: TypeScript
+Styling: Tailwind CSS v4
+Components: shadcn/ui
+Icons: Lucide React
+Font: Inter + Plus Jakarta Sans (Google Fonts via next/font)
+Auth: NextAuth.js (placeholder with Google OAuth)
+State: React Context for auth, Zustand for app state (optional)
+Data fetching: Server Components + mock data files
+7.2 Route Map
+app/
+├── (marketing)/              # Public marketing layout group
+│   ├── layout.tsx            # Public navbar + footer
+│   ├── page.tsx              # / (Homepage)
+│   ├── features/
+│   │   └── page.tsx          # /features
+│   ├── industries/
+│   │   ├── page.tsx          # /industries
+│   │   └── [slug]/
+│   │       └── page.tsx      # /industries/hvac, /industries/plumbing, etc.
+│   ├── pricing/
+│   │   └── page.tsx          # /pricing
+│   ├── about/
+│   │   └── page.tsx          # /about
+│   ├── areas-served/
+│   │   ├── page.tsx          # /areas-served
+│   │   └── [city]/
+│   │       └── page.tsx      # /areas-served/dallas, etc.
+│   ├── contact/
+│   │   └── page.tsx          # /contact
+│   ├── book-demo/
+│   │   └── page.tsx          # /book-demo
+│   ├── blog/
+│   │   ├── page.tsx          # /blog
+│   │   └── [slug]/
+│   │       └── page.tsx      # /blog/[slug]
+│   ├── privacy/
+│   │   └── page.tsx          # /privacy
+│   └── terms/
+│       └── page.tsx          # /terms
+├── (auth)/                   # Auth layout group (minimal chrome)
+│   ├── layout.tsx            # Split-screen auth layout
+│   ├── login/
+│   │   └── page.tsx          # /login
+│   ├── signup/
+│   │   └── page.tsx          # /signup
+│   └── forgot-password/
+│       └── page.tsx          # /forgot-password
+├── app/                      # Authenticated app layout group
+│   ├── layout.tsx            # App shell (sidebar + header)
+│   ├── dashboard/
+│   │   └── page.tsx          # /app/dashboard
+│   ├── agents/
+│   │   ├── page.tsx          # /app/agents
+│   │   ├── new/
+│   │   │   └── page.tsx      # /app/agents/new
+│   │   └── [id]/
+│   │       └── page.tsx      # /app/agents/[id]
+│   ├── conversations/
+│   │   ├── page.tsx          # /app/conversations
+│   │   └── [id]/
+│   │       └── page.tsx      # /app/conversations/[id]
+│   ├── billing/
+│   │   └── page.tsx          # /app/billing
+│   ├── integrations/
+│   │   └── page.tsx          # /app/integrations
+│   └── settings/
+│       └── page.tsx          # /app/settings
+└── layout.tsx                # Root layout (fonts, metadata)
+7.3 Folder Structure
+nymbis-ai/
+├── app/                      # Next.js App Router (see route map above)
+├── components/
+│   ├── ui/                   # shadcn/ui components (button, card, input, etc.)
+│   ├── marketing/            # Marketing site components
+│   │   ├── navbar.tsx
+│   │   ├── footer.tsx
+│   │   ├── hero.tsx
+│   │   ├── feature-card.tsx
+│   │   ├── industry-card.tsx
+│   │   ├── testimonial-carousel.tsx
+│   │   ├── stats-bar.tsx
+│   │   ├── comparison-table.tsx
+│   │   ├── pricing-card.tsx
+│   │   ├── roi-calculator.tsx
+│   │   ├── faq-accordion.tsx
+│   │   ├── cta-section.tsx
+│   │   ├── trust-badges.tsx
+│   │   └── demo-player.tsx
+│   ├── app/                  # Authenticated app components
+│   │   ├── sidebar.tsx
+│   │   ├── app-header.tsx
+│   │   ├── stat-card.tsx
+│   │   ├── call-table.tsx
+│   │   ├── agent-card.tsx
+│   │   ├── agent-wizard.tsx
+│   │   ├── conversation-detail.tsx
+│   │   ├── integration-card.tsx
+│   │   ├── empty-state.tsx
+│   │   └── page-header.tsx
+│   └── shared/               # Shared across both
+│       ├── logo.tsx
+│       ├── theme-provider.tsx
+│       └── mobile-nav.tsx
+├── lib/
+│   ├── data/                 # Mock data
+│   │   ├── industries.ts     # Industry definitions
+│   │   ├── testimonials.ts
+│   │   ├── features.ts
+│   │   ├── pricing.ts
+│   │   ├── faq.ts
+│   │   ├── areas.ts
+│   │   ├── mock-calls.ts
+│   │   └── mock-agents.ts
+│   ├── types/                # TypeScript types
+│   │   ├── industry.ts
+│   │   ├── call.ts
+│   │   ├── agent.ts
+│   │   └── user.ts
+│   ├── utils.ts              # Utility functions
+│   └── constants.ts          # Site-wide constants
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── fonts/
+├── styles/
+│   └── globals.css           # Tailwind directives + CSS custom properties
+├── tailwind.config.ts
+├── next.config.ts
+├── tsconfig.json
+└── package.json
+7.4 Content / Data Model Approach
+Industries (lib/data/industries.ts)
+typescript
+interface Industry {
+  slug: string;                    // "hvac"
+  name: string;                    // "HVAC"
+  shortDescription: string;        // For industry cards
+  heroHeadline: string;            // H1 on detail page
+  heroSubheadline: string;         // Below H1
+  painPoints: string[];            // 3-4 trade-specific pain points
+  howItWorks: HowItWorksStep[];    // 3-4 steps, customized
+  stats: StatMetric[];             // 4 metric cards
+  useCases: UseCase[];             // 3 trade-specific use cases
+  faqs: FAQ[];                     // 4-6 trade-specific FAQs
+  testimonial: Testimonial;        // 1 per trade
+  relatedIndustries: string[];     // slugs
+  relatedBlogPosts: string[];      // slugs
+  icon: string;                    // Lucide icon name
+  metaTitle: string;               // SEO
+  metaDescription: string;         // SEO
+}
+Industry detail pages are fully data-driven: one template component renders all /industries/[slug] pages from the data model. This enables adding a new trade in ~15 minutes by adding a data entry.
+
+7.5 Auth Placeholder Approach
+Use NextAuth.js with CredentialsProvider for dev/local testing
+GoogleProvider for production OAuth
+Middleware checks app/* routes for session
+No real backend — mock auth with hardcoded test user
+Session stored in cookie, auth state available via useSession()
+Protected route layout (app/app/layout.tsx) wraps all authenticated pages
+7.6 Mock Data Strategy
+All marketing content lives in lib/data/*.ts files as typed constants
+Dashboard mock data in lib/data/mock-calls.ts and mock-agents.ts
+Use generateStaticParams() for industry and area pages (SSG)
+Mock data is realistic: use DFW area codes (214, 972, 817), Texas city names, home service trade scenarios
+Images: use generated illustrations or Unsplash API for placeholders
+7.7 Future API Contract Assumptions
+typescript
+// Auth
+POST /api/auth/login         → { token, user }
+POST /api/auth/register      → { token, user }
+POST /api/auth/google        → { token, user }
+// Agents
+GET    /api/agents            → Agent[]
+POST   /api/agents            → Agent
+GET    /api/agents/:id        → Agent
+PUT    /api/agents/:id        → Agent
+DELETE /api/agents/:id        → void
+// Calls / Conversations
+GET    /api/conversations     → Conversation[] (paginated, filterable)
+GET    /api/conversations/:id → Conversation (with transcript)
+// Dashboard
+GET    /api/dashboard/stats   → DashboardStats
+// Billing
+GET    /api/billing/plan      → Plan
+GET    /api/billing/invoices  → Invoice[]
+POST   /api/billing/upgrade   → Plan
+// Integrations
+GET    /api/integrations      → Integration[]
+POST   /api/integrations/:id/connect    → Integration
+DELETE /api/integrations/:id/disconnect → void
+// Contact
+POST   /api/contact           → void
+7.8 MVP Scope (Phase 1)
+Build and ship these pages first:
+
+Priority	Page	Effort
+P0	Homepage	High
+P0	Industries overview	Medium
+P0	Industry detail (3 trades: HVAC, Plumbing, Roofing)	Medium (template + 3 data entries)
+P0	Pricing	Medium
+P0	Login / Signup	Low
+P0	Contact	Low
+P1	About	Medium
+P1	Features	Medium
+P1	App Dashboard (mock data)	High
+P1	AI Agents list + new wizard (mock)	High
+P1	App layout (sidebar + header)	Medium
+MVP deliverable: Fully navigable marketing site + functional app shell with mock data. ~15-20 pages total.
+
+7.9 Phase 2 Scope
+Priority	Page	Effort
+P2	Remaining industry pages (5 more trades)	Low per page
+P2	Areas Served + city pages	Medium
+P2	Book a Demo	Low
+P2	Blog + blog post template	Medium
+P2	Conversations page	Medium
+P2	Billing page	Medium
+P2	Integrations page	Medium
+P2	Settings page	Low
+P2	ROI Calculator (interactive)	Medium
+P2	Comparison table component	Low
+P2	Real auth integration	High
+7.10 Implementation Order
+Week 1: Foundation
+├── Initialize Next.js project with TypeScript + Tailwind + shadcn/ui
+├── Set up design tokens (colors, typography, spacing) in globals.css
+├── Build shared components: Logo, Button variants, Card variants
+├── Build marketing layout: Navbar + Footer
+├── Build Homepage (all sections)
+└── Build Contact page (quick win)
+Week 2: Marketing Pages
+├── Build industry data model + template component
+├── Build Industries overview page
+├── Build 3 industry detail pages (HVAC, Plumbing, Roofing)
+├── Build Pricing page with plan cards
+├── Build Features page
+└── Build About page
+Week 3: Auth + App Shell
+├── Set up NextAuth.js placeholder
+├── Build Login / Signup pages
+├── Build App shell layout (sidebar + header)
+├── Build Dashboard page with mock data
+├── Build AI Agents list page
+└── Build Agent creation wizard (UI only)
+Week 4: Polish + Phase 2 Start
+├── Mobile responsive pass on all pages
+├── Animation/micro-interaction polish
+├── SEO metadata for all pages
+├── Build remaining industry pages (data entries)
+├── Build Areas Served pages
+└── Build Book a Demo page
+SECTION 8 — Code Generation Handoff
+8.1 Concise PRD
+Product: NYMBIS AI — AI-powered front-office automation for home service contractors
+Target user: Small to medium home service businesses in Dallas-Fort Worth, Texas (HVAC, plumbing, roofing, electrical, pest control, locksmith)
+Core value: Never miss a job opportunity. AI answers calls 24/7, qualifies leads, and books appointments.
+Entry point: Self-serve free trial signup with optional demo booking
+Revenue model: Tiered SaaS subscription (Starter $49/mo, Pro $99/mo, Growth $199/mo)
+Key differentiators: Built exclusively for trades, team with contractor backgrounds, Dallas-based, trade-specific AI templates
+
+8.2 Concise UX Spec
+Public site: Conversion-focused marketing pages with persistent top navbar, hero-driven layouts, proof sections, and dual CTAs (trial + demo)
+Auth: Split-screen login/signup with Google OAuth
+App: Sidebar-driven dashboard with stats cards, call log table, agent management, and conversation viewer
+Mobile: Bottom tab navigation in app, hamburger menu on public site, full-width CTAs
+Design language: Deep blue primary, teal accent, white cards on cool gray background, Inter font, generous whitespace, subtle animations
+Key UX pattern: Trade-specific agent setup wizard (6 steps) that pre-configures the AI for the contractor's industry
+8.3 Route List
+# Public Marketing
+/                          Homepage
+/features                  Features deep-dive
+/industries                Industries hub
+/industries/[slug]         Industry detail (hvac, plumbing, roofing, electrical, pest-control, locksmith, landscaping, garage-door)
+/pricing                   Pricing + ROI calculator
+/about                     About + team + DFW story
+/areas-served              Geographic coverage
+/areas-served/[city]       City-specific landing
+/contact                   Contact form
+/book-demo                 Calendly embed
+/blog                      Blog listing
+/blog/[slug]               Blog post
+/privacy                   Privacy policy
+/terms                     Terms of service
+# Auth
+/login                     Login
+/signup                    Sign up
+/forgot-password           Password reset
+# App (authenticated)
+/app/dashboard             Dashboard
+/app/agents                AI agent list
+/app/agents/new            Agent creation wizard
+/app/agents/[id]           Agent detail/edit
+/app/conversations         Call history
+/app/conversations/[id]    Call detail + transcript
+/app/billing               Subscription management
+/app/integrations          Integration marketplace
+/app/settings              Profile + notifications
+8.4 Component Checklist
+Marketing Components
+ Navbar — sticky, transparent-to-white on scroll, mobile hamburger
+ Footer — 4-column, dark bg, Dallas location
+ Hero — full-width, gradient bg, headline + subheadline + dual CTAs
+ FeatureCard — icon + title + description
+ IndustryCard — icon + name + description + link
+ StatsBar — horizontal row of 3-4 stat items
+ TestimonialCarousel — avatar + quote + name + trade + city
+ PricingCard — plan name + price + features + CTA, highlighted variant
+ ComparisonTable — multi-column with check/x icons
+ ROICalculator — input fields + computed output cards
+ FAQAccordion — collapsible Q&A items
+ CTASection — full-width background + heading + buttons
+ TrustBadges — pill row (security, location, trial)
+ DemoPlayer — audio player + transcript view
+ HowItWorks — numbered steps with connecting line
+ IndustryDetailTemplate — renders /industries/[slug] from data
+App Components
+ AppSidebar — collapsible, icon+label nav, user dropdown
+ AppHeader — breadcrumb + search + notifications + avatar
+ PageHeader — title + description + optional action button
+ StatCard — number + label + trend + optional sparkline
+ CallTable — sortable/filterable data table with status tags
+ AgentCard — name + voice + status + phone + actions
+ AgentWizard — multi-step form with progress bar
+ ConversationDetail — transcript + audio + metadata
+ IntegrationCard — logo + name + connect toggle
+ EmptyState — illustration + text + CTA
+ StatusBadge — colored pill (active/paused/emergency/booked)
+Shared Components
+ Logo — SVG with text variant
+ ThemeProvider — CSS variable injection
+ All shadcn/ui primitives: Button, Card, Input, Select, Dialog, Sheet, Tabs, Accordion, Badge, Avatar, DropdownMenu, Table, Skeleton
+8.5 Starter Page Copy Outline
+Homepage Headlines
+H1: "Stop Losing Jobs to Missed Calls"
+Subheadline: "NYMBIS AI answers your phones 24/7, books appointments, and captures every lead — so you can stay on the job site."
+How It Works: "Connect Your Number → AI Handles Your Calls → You Get the Leads"
+Social proof: "500+ Jobs Booked Daily · 100% Response Rate · Dallas, Texas"
+Final CTA: "Ready to Never Miss Another Job?"
+Industry Page Variables (HVAC example)
+Eyebrow: "AI for HVAC Contractors"
+H1: "Your Best Technician Is on a Service Call. Who's Answering the Phone?"
+Subheadline: "NYMBIS AI handles your HVAC calls 24/7 — emergency or routine. Qualify leads, book appointments, and never lose a job to voicemail again."
+Stats: "52% More Leads Captured · 20 Hours Saved/Week · 35% Revenue Increase · 100% Response Rate"
+8.6 Build Order
+1. npx create-next-app@latest ./ --typescript --tailwind --app --src-dir=false --import-alias="@/*"
+2. Install shadcn/ui: npx shadcn@latest init
+3. Install shadcn components: button, card, input, select, dialog, sheet, tabs, accordion, badge, avatar, dropdown-menu, table, skeleton, separator
+4. Set up design tokens in globals.css (colors, fonts, spacing via CSS custom properties)
+5. Configure next/font for Inter + Plus Jakarta Sans
+6. Build components/shared/logo.tsx
+7. Build components/marketing/navbar.tsx
+8. Build components/marketing/footer.tsx
+9. Build app/(marketing)/layout.tsx
+10. Build app/(marketing)/page.tsx (Homepage — all sections)
+11. Build lib/data/industries.ts (data model + 3 entries)
+12. Build components/marketing/industry-card.tsx
+13. Build app/(marketing)/industries/page.tsx
+14. Build components/marketing/industry-detail-template.tsx
+15. Build app/(marketing)/industries/[slug]/page.tsx
+16. Build components/marketing/pricing-card.tsx
+17. Build app/(marketing)/pricing/page.tsx
+18. Build app/(marketing)/about/page.tsx
+19. Build app/(marketing)/features/page.tsx
+20. Build app/(marketing)/contact/page.tsx
+21. Build app/(auth)/layout.tsx + login + signup pages
+22. Build components/app/sidebar.tsx + app-header.tsx
+23. Build app/app/layout.tsx (app shell)
+24. Build lib/data/mock-calls.ts + mock-agents.ts
+25. Build components/app/stat-card.tsx + call-table.tsx
+26. Build app/app/dashboard/page.tsx
+27. Build components/app/agent-card.tsx + agent-wizard.tsx
+28. Build app/app/agents/page.tsx + new/page.tsx
+29. Responsive pass on all pages
+30. SEO metadata for all pages
+8.7 Exact Prompt for Code-Generation AI
+You are building the frontend for NYMBIS AI, a SaaS product that helps home
+service contractors never miss a job by automating front-office communication
+with AI.
+STACK:
+- Next.js 15 (App Router, TypeScript)
+- Tailwind CSS v4
+- shadcn/ui components
+- Lucide React icons
+- next/font: Inter (body) + Plus Jakarta Sans (headings)
+DESIGN SYSTEM:
+- Primary color: hsl(220, 80%, 45%) — deep professional blue
+- Accent: hsl(160, 70%, 45%) — teal/green
+- Background: hsl(220, 20%, 98%) — cool off-white
+- Surface: white cards with subtle borders
+- Text: near-black headings, gray-500 body
+- Radius: rounded-xl for cards, rounded-lg for buttons
+- Generous whitespace (80px section padding desktop, 48px mobile)
+BRAND:
+- Business name: NYMBIS AI
+- Tagline: "Revolutionizing Home Services with AI"
+- Location: Dallas, Texas
+- Target: Home service contractors (HVAC, plumbing, roofing, electrical, pest control, locksmith)
+- Proof points: 500+ Jobs Booked Daily, 100% Response Rate
+- Tone: Direct, practical, contractor-friendly. No corporate jargon.
+ARCHITECTURE:
+- Route groups: (marketing) for public pages, (auth) for login/signup, app/ for authenticated pages
+- Marketing layout: sticky Navbar + Footer
+- Auth layout: split-screen (brand panel left, form right)
+- App layout: collapsible sidebar + top header + main content
+- Mobile: hamburger nav (public), bottom tabs (app)
+BUILD THE FOLLOWING IN ORDER:
+Phase 1 — Foundation:
+1. Initialize project and install dependencies
+2. Set up globals.css with CSS custom properties for the design system
+3. Configure shadcn/ui components: button, card, input, badge, accordion, tabs, table, skeleton, avatar, dropdown-menu, sheet, dialog, separator
+4. Build Logo component
+5. Build marketing Navbar (sticky, transparent-on-hero, white-on-scroll, mobile hamburger)
+6. Build marketing Footer (4-column, dark navy bg, "Dallas, Texas" badge)
+7. Build marketing layout with Navbar + Footer
+Phase 2 — Homepage:
+Build the homepage at / with these sections in order:
+1. Hero: gradient bg, H1 "Stop Losing Jobs to Missed Calls", subheadline, dual CTAs ("Start Your Free Trial" + "Book a Demo"), proof line
+2. "Hear NYMBIS AI in Action" — audio demo section with call transcript
+3. How It Works — 3 numbered steps with connecting line
+4. Features — 3 cards: "Never Miss a Job", "Sound Like Your Best Employee", "Auto-Book Appointments"
+5. Industries We Serve — 6-8 trade cards linking to /industries/[slug]
+6. Social Proof — stats bar + testimonial carousel
+7. Comparison table — NYMBIS vs. missed calls vs. answering service vs. receptionist
+8. Pricing preview — 3 tier cards
+9. FAQ — 6 contractor-specific questions
+10. Final CTA — full-width dark section
+Phase 3 — Industry Pages:
+1. Create lib/data/industries.ts with typed Industry interface and data for HVAC, Plumbing, and Roofing
+2. Build IndustryCard component
+3. Build /industries overview page with card grid
+4. Build IndustryDetailTemplate component (renders from data: hero, how-it-works, stats, use-cases, FAQ, testimonial, related)
+5. Build /industries/[slug] dynamic route
+Phase 4 — Remaining Marketing:
+1. /pricing — tier cards + feature comparison + ROI calculator + testimonials + FAQ
+2. /about — founder story + mission + team + DFW section + timeline
+3. /features — alternating feature blocks with icons
+4. /contact — split layout (form left, info right)
+Phase 5 — Auth + App Shell:
+1. Build auth layout with split-screen design
+2. Build /login and /signup pages
+3. Build AppSidebar (collapsible, nav items: Dashboard, AI Agents, Conversations, Billing, Integrations, Settings)
+4. Build AppHeader (breadcrumb + search + notifications + avatar)
+5. Build app layout wrapping sidebar + header
+Phase 6 — Dashboard + Agents:
+1. Create mock data: mock-calls.ts (20 fake DFW calls), mock-agents.ts (2 fake agents)
+2. Build /app/dashboard with: welcome bar, 4 stat cards, call activity chart placeholder, recent calls table
+3. Build /app/agents with agent cards and empty state
+4. Build /app/agents/new with 6-step wizard UI (trade selection, voice, business info, call handling, number, review)
+Make it look premium. Use smooth transitions, hover effects, and micro-animations.
+Every page must be mobile-responsive. Use semantic HTML. Add SEO metadata to every page.
+Do NOT use placeholder "Lorem ipsum" text — use realistic contractor-focused copy.
+End of document. This strategy is designed to be handed directly to a designer or frontend engineer for implementation. Every section can be executed independently. Start with Section 7 build order, using Section 4 wireframe specs for content decisions and Section 6 for design tokens.
